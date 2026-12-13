@@ -2,7 +2,7 @@ manifestVersion: 1
 id: soggy-zec-pool
 category: bitcoin
 name: Soggy Pools ZEC (Preview)
-version: "0.1.0-alpha.3"
+version: "0.1.0-alpha.4"
 tagline: Private Zcash solo mining
 description: >-
   Standalone Zcash solo-mining dashboard and pruned Zakura node integration.
@@ -17,5 +17,5 @@ dependencies: []
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-releaseNotes: "Fix Zakura startup restart loop by embedding startup commands in Compose. Support newer Umbrel gateway authentication. Production mining remains disabled."
+releaseNotes: "Fix payout variable interpolation in Umbrel-generated Compose; add Zakura startup diagnostics. Production mining remains disabled."
 submitter: SoggyHammyDev
