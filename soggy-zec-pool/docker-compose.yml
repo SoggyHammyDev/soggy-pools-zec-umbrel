@@ -1,5 +1,4 @@
-# Isolated node preview. Never attach the live node's directories.
-# Provision private directories and matching UID before enabling the node.
+# Native isolated node acceptance. Never attach the live node directories.
 services:
   provision:
     image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
@@ -47,8 +46,7 @@ services:
     depends_on:
       provision:
         condition: service_completed_successfully
-    # Explicit opt-in while this pinned node approaches end of support.
-    profiles: [node-preview]
+    # Waits for the validated payout file before starting Zakura.
     image: zakuracore/zakura@sha256:4a83b6701f6ac655bd09ee8ab051814638680da807a66148e4193c6d02e3ab00
     user: "10001:10001"
     init: true
