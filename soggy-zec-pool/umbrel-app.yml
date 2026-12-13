@@ -2,11 +2,11 @@ manifestVersion: 1
 id: soggy-zec-pool
 category: bitcoin
 name: Soggy Pools ZEC (Preview)
-version: "0.1.0-alpha.4"
+version: "0.1.0-alpha.5"
 tagline: Private Zcash solo mining
 description: >-
   Standalone Zcash solo-mining dashboard and pruned Zakura node integration.
-  Development preview with integrated pruned node startup after saving a payout address. Production mining is disabled; do not connect paid miners.
+  Development preview with integrated pruned node startup after saving a payout address. Explicit mainnet mining activation with a local-only Stratum acceptance endpoint; do not connect paid miners.
 developer: SoggyHammyDev
 website: https://github.com/SoggyHammyDev/soggy-pools-zec
 repo: https://github.com/SoggyHammyDev/soggy-pools-zec
@@ -17,5 +17,5 @@ dependencies: []
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-releaseNotes: "Fix payout variable interpolation in Umbrel-generated Compose; add Zakura startup diagnostics. Production mining remains disabled."
+releaseNotes: "Enable explicit mainnet mining controls and local-only Stratum on port 3339; use the unique native Zakura RPC hostname. External access awaits runtime and authentication checks."
 submitter: SoggyHammyDev
