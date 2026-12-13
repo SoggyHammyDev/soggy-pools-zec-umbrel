@@ -1,0 +1,73 @@
+# Isolated node preview. Never attach the live node's directories.
+# Provision private directories and matching UID before enabling the node.
+services:
+  provision:
+    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
+    user: "0:0"
+    entrypoint: [python3, /app/provision.py]
+    restart: "no"
+    volumes:
+      - ${APP_DATA_DIR}:/install
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt:
+      - no-new-privileges:true
+  app_proxy:
+    environment:
+      APP_HOST: soggy-zec-pool_server_1
+      APP_PORT: 8097
+      PROXY_AUTH_ADD: "true"
+  server:
+    depends_on:
+      provision:
+        condition: service_completed_successfully
+    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
+    user: "10001:10001"
+    init: true
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      ZEC_APP_SETTINGS: "1"
+      ZEC_UMBREL_PROXY_HOST: soggy-zec-pool_app_proxy_1
+      ZEC_LOCAL_MINING_PREVIEW: "1"
+      ZEC_NODE_PAYOUT_FILE: /node-config/payout
+      ZEC_DASHBOARD_BIND: 0.0.0.0
+      ZEC_DASHBOARD_PORT: "8097"
+      ZEBRA_RPC_URL: http://zakura:8232
+      ZEBRA_COOKIE: /rpc/.cookie
+    command: [dashboard]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/rpc:/rpc:ro
+      - ${APP_DATA_DIR}/node-config:/node-config
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+  zakura:
+    depends_on:
+      provision:
+        condition: service_completed_successfully
+    # Explicit opt-in while this pinned node approaches end of support.
+    profiles: [node-preview]
+    image: zakuracore/zakura@sha256:4a83b6701f6ac655bd09ee8ab051814638680da807a66148e4193c6d02e3ab00
+    user: "10001:10001"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    environment:
+      ZAKURA_NETWORK__NETWORK: Mainnet
+      ZAKURA_STATE__CACHE_DIR: /chain
+      ZAKURA_STATE__STORAGE_MODE: pruned
+      ZAKURA_RPC__LISTEN_ADDR: 0.0.0.0:8232
+      ZAKURA_RPC__ENABLE_COOKIE_AUTH: "true"
+      ZAKURA_RPC__COOKIE_DIR: /rpc
+    entrypoint: ["/bin/bash", "/node-start.sh"]
+    command: []
+    volumes:
+      - ./node-start.sh:/node-start.sh:ro
+      - ${APP_DATA_DIR}/node-config:/node-config:ro
+      - ${APP_DATA_DIR}/chain:/chain
+      - ${APP_DATA_DIR}/rpc:/rpc
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
