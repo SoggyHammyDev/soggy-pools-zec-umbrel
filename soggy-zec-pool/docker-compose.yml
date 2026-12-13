@@ -1,7 +1,7 @@
 # Native isolated node acceptance. Never attach the live node directories.
 services:
   provision:
-    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
+    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-9518ddd3a7aaf2e209236d5242df367d77cb7643
     user: "0:0"
     entrypoint: [python3, /app/provision.py]
     restart: "no"
@@ -20,7 +20,7 @@ services:
     depends_on:
       provision:
         condition: service_completed_successfully
-    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
+    image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-9518ddd3a7aaf2e209236d5242df367d77cb7643
     user: "10001:10001"
     init: true
     restart: unless-stopped
@@ -37,7 +37,7 @@ services:
       ZEBRA_COOKIE: /rpc/.cookie
     command: [dashboard]
     ports:
-      - "127.0.0.1:3339:3337"
+      - "0.0.0.0:3339:3337"
     volumes:
       - ${APP_DATA_DIR}/data:/data
       - ${APP_DATA_DIR}/rpc:/rpc:ro
