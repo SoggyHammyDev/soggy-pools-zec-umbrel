@@ -23,7 +23,7 @@ services:
     image: ghcr.io/soggyhammydev/soggy-pools-zec:preview-f0ab2d6964d49d4491466cb082d67fbaa02b3b5e
     user: "10001:10001"
     init: true
-    restart: on-failure
+    restart: unless-stopped
     stop_grace_period: 30s
     environment:
       ZEC_APP_SETTINGS: "1"
