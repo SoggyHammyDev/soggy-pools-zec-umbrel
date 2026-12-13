@@ -27,7 +27,7 @@ services:
     stop_grace_period: 30s
     environment:
       ZEC_APP_SETTINGS: "1"
-      ZEC_UMBREL_PROXY_HOST: soggy-zec-pool_app_proxy_1
+      ZEC_UMBREL_PROXY_HOST: 10.21.0.1
       ZEC_LOCAL_MINING_PREVIEW: "1"
       ZEC_NODE_PAYOUT_FILE: /node-config/payout
       ZEC_DASHBOARD_BIND: 0.0.0.0
