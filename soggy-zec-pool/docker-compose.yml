@@ -59,10 +59,23 @@ services:
       ZAKURA_RPC__LISTEN_ADDR: 0.0.0.0:8232
       ZAKURA_RPC__ENABLE_COOKIE_AUTH: "true"
       ZAKURA_RPC__COOKIE_DIR: /rpc
-    entrypoint: ["/bin/bash", "/node-start.sh"]
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        while true; do
+          address=""
+          if [ -f /node-config/payout ]; then
+            address=$(cat /node-config/payout)
+          fi
+          if [[ "$address" =~ ^t1[1-9A-HJ-NP-Za-km-z]{33}$ ]]; then
+            export ZAKURA_MINING__MINER_ADDRESS="$address"
+            exec zakurad start
+          fi
+          sleep 3
+        done
     command: []
     volumes:
-      - ./node-start.sh:/node-start.sh:ro
       - ${APP_DATA_DIR}/node-config:/node-config:ro
       - ${APP_DATA_DIR}/chain:/chain
       - ${APP_DATA_DIR}/rpc:/rpc
