@@ -63,17 +63,12 @@ services:
       - /bin/bash
       - -ec
       - |
-        while true; do
-          address=""
-          if [ -f /node-config/payout ]; then
-            address=$(cat /node-config/payout)
-          fi
-          if [[ "$address" =~ ^t1[1-9A-HJ-NP-Za-km-z]{33}$ ]]; then
-            export ZAKURA_MINING__MINER_ADDRESS="$address"
-            exec zakurad start
-          fi
+        echo "Waiting for validated payout configuration..."
+        until grep -Eq '^t1[1-9A-HJ-NP-Za-km-z]{33}$' /node-config/payout 2>/dev/null; do
           sleep 3
         done
+        echo "Payout configuration found; starting Zakura"
+        exec env ZAKURA_MINING__MINER_ADDRESS="$$(cat /node-config/payout)" zakurad start
     command: []
     volumes:
       - ${APP_DATA_DIR}/node-config:/node-config:ro
