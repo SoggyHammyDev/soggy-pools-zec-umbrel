@@ -9,7 +9,7 @@ while true; do
   fi
   if [[ "$address" =~ ^t1[1-9A-HJ-NP-Za-km-z]{33}$ ]]; then
     export ZAKURA_MINING__MINER_ADDRESS="$address"
-    exec /usr/local/bin/entrypoint.sh zakurad start
+    exec zakurad start
   fi
   sleep 3
 done
