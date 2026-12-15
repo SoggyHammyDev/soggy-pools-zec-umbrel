@@ -50,7 +50,7 @@ services:
       provision:
         condition: service_completed_successfully
     # Waits for the validated payout file before starting Zakura.
-    image: zakuracore/zakura@sha256:4a83b6701f6ac655bd09ee8ab051814638680da807a66148e4193c6d02e3ab00
+    image: zakuracore/zakura:1.10.0@sha256:984265446e90b9b8a12ad9f4834161314a0b29cfd185660a2ec55ad5abd29b31
     user: "10001:10001"
     init: true
     restart: unless-stopped
